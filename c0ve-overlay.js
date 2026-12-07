@@ -31,10 +31,11 @@
       '#c0veBoard .res.pb b{color:#7dffa8}' +
       '#c0veBoard .res span{font-size:22px;color:#cfe3ff}' +
       '#c0veBoard ol{list-style:none;margin:0;padding:0}' +
-      '#c0veBoard li{display:grid;grid-template-columns:42px 1fr auto;gap:12px;padding:9px 12px;font-size:20px;border-top:1px solid rgba(154,208,255,.18);font-variant-numeric:tabular-nums}' +
+      '#c0veBoard li{display:grid;grid-template-columns:42px 1fr auto;gap:12px;padding:6px 12px;font-size:19px;border-top:1px solid rgba(154,208,255,.18);font-variant-numeric:tabular-nums}' +
       '#c0veBoard li:first-child{border-top:0}' +
       '#c0veBoard li .p{color:#9ad0ff}#c0veBoard li:first-child .p{color:#ffc963}' +
       '#c0veBoard li.me{background:rgba(134,201,255,.2);color:#fff}' +
+      '#c0veBoard li.open{color:rgba(207,227,255,.38)}#c0veBoard li.open .p{color:rgba(154,208,255,.4)}' +
       '#c0veBoard li .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '#c0veBoard li.gap{display:block;text-align:center;color:#9ad0ff;padding:3px}' +
       '#c0veBoard .note{font-size:20px;color:#cfe3ff;line-height:1.45;margin:0 0 6px}' +
@@ -78,6 +79,8 @@
     var list = rows.map(function (r) {
       return '<li' + (r.me ? ' class="me"' : '') + '><span class="p">' + r.place + '</span><span class="n">' + esc(r.name) + '</span><span>' + time(r.ms) + '</span></li>';
     }).join('');
+    /* always ten places, so open spots show too */
+    for (var i = rows.length; i < 10; i++) list += '<li class="open"><span class="p">' + (i + 1) + '</span><span class="n">Open spot</span><span>-:--.---</span></li>';
     if (mine && !rows.some(function (r) { return r.me; })) {
       list += '<li class="gap">…</li><li class="me"><span class="p">' + mine.place + '</span><span class="n">You</span><span>' + time(mine.ms) + '</span></li>';
     }
