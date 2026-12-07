@@ -2,6 +2,11 @@
 <html lang="en-us">
   <head>
     <meta charset="utf-8">
+    <script>
+      /* C0VE: skip the first-race tutorial; players start at the main menu */
+      try{var k='polytrack_v5_prod_startup_info',v=JSON.parse(localStorage.getItem(k)||'null');
+        if(!v||v.isTutorialCompleted!==true)localStorage.setItem(k,JSON.stringify({lastVersion:(v&&typeof v.lastVersion==='string'&&v.lastVersion)||'0.6.3',isTutorialCompleted:true}))}catch(e){}
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#202d60">
