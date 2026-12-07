@@ -30,6 +30,7 @@
       '#c0veBoard .res b{font-weight:400;font-size:clamp(30px,6vw,52px);color:#ffc963;font-variant-numeric:tabular-nums}' +
       '#c0veBoard .res.pb b{color:#7dffa8}' +
       '#c0veBoard .res span{font-size:22px;color:#cfe3ff}' +
+      '#c0veBoard .xp{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:-6px 0 16px;font-size:15px;color:#cfe3ff}#c0veBoard .xp b{font-weight:400;font-size:22px;color:#ffc963}' +
       '#c0veBoard ol{list-style:none;margin:0;padding:0}' +
       '#c0veBoard li{display:grid;grid-template-columns:42px 1fr auto;gap:12px;padding:6px 12px;font-size:19px;border-top:1px solid rgba(154,208,255,.18);font-variant-numeric:tabular-nums}' +
       '#c0veBoard li:first-child{border-top:0}' +
@@ -84,7 +85,8 @@
     if (mine && !rows.some(function (r) { return r.me; })) {
       list += '<li class="gap">…</li><li class="me"><span class="p">' + mine.place + '</span><span class="n">You</span><span>' + time(mine.ms) + '</span></li>';
     }
-    show(head + '<div class="res' + (d.improved ? ' pb' : '') + '"><b>' + esc(big) + '</b><span>' + esc(sub) + '</span></div><ol>' + list + '</ol>');
+    var xp = d.xp > 0 ? '<div class="xp"><b>+' + d.xp + ' XP</b>' + (d.xpLines || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '';
+    show(head + '<div class="res' + (d.improved ? ' pb' : '') + '"><b>' + esc(big) + '</b><span>' + esc(sub) + '</span></div>' + xp + '<ol>' + list + '</ol>');
   });
   /* Enter, R or Esc closes it and hands the keys back to the game */
   window.addEventListener('keydown', function (e) {
